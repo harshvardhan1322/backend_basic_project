@@ -327,7 +327,7 @@ const updateUserAvatar = asyncHandler(async(req,res) => {
         throw new ApiError(400, "Error while uploading on avatar")
     }
 
-    await user.findByIdAndUpdate(//updating details 
+    const user = await User.findByIdAndUpdate(//updating details 
         req.user?._id,
 
         {
@@ -359,7 +359,7 @@ const updateUserCoverImage = asyncHandler(async(req,res) => {
         throw new ApiError(400, "Error while uploading CoverImage")
     }
 
-    User.findByIdAndUpdate(
+    const user = await User.findByIdAndUpdate(
         req.user?._id,
         {
             $set: {
