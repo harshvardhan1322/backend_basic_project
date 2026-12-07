@@ -281,7 +281,8 @@ const changeCurrentPassword = asyncHandler(async(req,res) => {
 const getCurrentUser = asyncHandler(async(req,res) => {
     return res
     .status(200)
-    .json(200,req.user,"Current user fetched succesfully")
+    .json(
+        new ApiResponse(200,req.user,"Current user fetched succesfully"))
 })
 
 const updateAccountDetails = asyncHandler(async(req,res) => {
@@ -402,7 +403,7 @@ const getUserChannelProfile = asyncHandler(async(req,res) => {
             {
                 $lookup: {
                     from: "subscription",
-                    localFields: "_id",
+                    localField: "_id",
                     foreignField: "subscribers",//this select the channels a particular user subscribes or the logined user subscribes to
                     as: "subscribedTo"
                 }
@@ -432,7 +433,8 @@ const getUserChannelProfile = asyncHandler(async(req,res) => {
                     channelsSubscribedByAccount: 1,
                     avatar: 1,
                     coverImage: 1,
-                    email: 1
+                    email: 1,
+                    isSubscribed: 1
                 }
             }
         ]
