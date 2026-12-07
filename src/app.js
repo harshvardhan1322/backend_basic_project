@@ -22,6 +22,13 @@ import userRouter from './routes/user.routes.js' //can import user router like t
 
 //routes declaration
 app.use("/api/v1/users", userRouter)
+app.use("/api/v1/videos", videoRouter)
+app.use("/api/v1/tweets", tweetRouter)
+app.use("/api/v1/subscriptions", subscriptionRouter)
+app.use("/api/v1/playlists", playlistRouter)
+app.use("/api/v1/likes", likeRouter)
+app.use("/api/v1/dashboards", dashboardRouter)
+app.use("/api/v1/comments", commentRouter)
 
 // global error handler: must come after the routes; catches every thrown/forwarded error
 app.use((err, req, res, next) => {
